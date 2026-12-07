@@ -15,7 +15,7 @@ from .rust_core import (
 
 
 def unwind_decision_trace(
-    frames: Sequence[Mapping[str, Any]],
+    frames: Sequence[Any],
     *,
     failed_outcome: str | None = None,
     invalidated_assumptions: Sequence[str] | None = None,
@@ -34,7 +34,7 @@ def verify_popper_falsifiers(
     *,
     decision_id: str = "unnamed-decision",
     claim: str = "",
-    falsifiers: Sequence[Mapping[str, Any]] = (),
+    falsifiers: Sequence[Any] = (),
     min_falsifiers: int = 3,
     backend: str = "auto",
 ) -> dict[str, Any]:
