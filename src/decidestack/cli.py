@@ -1,4 +1,4 @@
-"""Command-line interface for decision-stack-debugger (9 subcommands)."""
+"""Command-line interface for decidestack (9 subcommands)."""
 from __future__ import annotations
 
 import argparse
@@ -32,7 +32,7 @@ def _emit(data: Any, *, as_json: bool = True) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="decision-stack-debugger",
+        prog="decidestack",
         description="Decision stack unwinder, Popperian falsifier gate, Kahneman bias scanner, and Solomon reframer.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

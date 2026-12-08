@@ -1,9 +1,9 @@
-"""Unit tests for decision-stack-debugger."""
+"""Unit tests for decidestack."""
 from __future__ import annotations
 
 from pathlib import Path
 
-from decision_stack_debugger import (
+from decidestack import (
     audit_decision_bundle,
     read_decision_journal,
     reframe_solomon_distance,

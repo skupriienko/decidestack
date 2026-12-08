@@ -4,7 +4,7 @@ from __future__ import annotations
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from decision_stack_debugger import (
+from decidestack import (
     reframe_solomon_distance,
     scan_kahneman_biases,
     unwind_decision_trace,

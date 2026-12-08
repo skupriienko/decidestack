@@ -1,0 +1,10 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [1.0.1] - 2026-12-08
+
+### Changed
+- Renamed package and repository from `decision-stack-debugger` to `decidestack` (`src/decidestack`, CLI `decidestack`, MCP `decidestack-mcp`, keeping `decision-stack-debugger` as a compatibility alias).
+- Updated `pyproject.toml` description and polished `README.md` with pain-first framing, technical reference, non-use cases, and maintainer details.
+- Added runnable `examples/quickstart.py` and `docs/spec.md`.

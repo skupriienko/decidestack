@@ -4,8 +4,8 @@ from __future__ import annotations
 import io
 import json
 
-from decision_stack_debugger.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
-from decision_stack_debugger.rust_core.fallback import (
+from decidestack.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
+from decidestack.rust_core.fallback import (
     reframe_solomon_distance,
     scan_kahneman_biases,
     unwind_decision_trace,

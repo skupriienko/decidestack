@@ -4,8 +4,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from decision_stack_debugger import cli, using_rust_backend
-from decision_stack_debugger.mcp_server import PROTOCOL_VERSION, TOOLS, handle_rpc_request
+from decidestack import cli, using_rust_backend
+from decidestack.mcp_server import PROTOCOL_VERSION, TOOLS, handle_rpc_request
 
 
 def test_rust_worker_binary_is_available() -> None:

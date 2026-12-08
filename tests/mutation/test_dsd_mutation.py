@@ -1,7 +1,7 @@
-"""Mutation-killing boundary tests for decision-stack-debugger."""
+"""Mutation-killing boundary tests for decidestack."""
 from __future__ import annotations
 
-from decision_stack_debugger import (
+from decidestack import (
     scan_kahneman_biases,
     unwind_decision_trace,
     verify_popper_falsifiers,

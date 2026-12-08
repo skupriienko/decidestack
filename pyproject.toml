@@ -2,18 +2,18 @@
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/decision-stack-debugger"
+Repository = "https://github.com/skupriienko/decidestack"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/decision-stack-debugger/issues"
+Issues = "https://github.com/skupriienko/decidestack/issues"
 
 [build-system]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "decision-stack-debugger"
-version = "1.0.0"
-description = "Zero-dependency decision stack tracer, Popperian falsifier gate, Kahneman cognitive bias scanner, and Solomon's-paradox 3rd-person reframer with Pure Safe Rust core, CLI, and MCP server."
+name = "decidestack"
+version = "1.0.1"
+description = "Stop making high-stakes architecture bets on unchallenged assumptions — unwind decision stacks, enforce Popperian falsifiers, and scan for cognitive biases."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -48,14 +48,16 @@ dev = [
 ]
 
 [project.scripts]
-decision-stack-debugger = "decision_stack_debugger.cli:main"
-decision-stack-debugger-mcp = "decision_stack_debugger.mcp_server:main"
+decidestack = "decidestack.cli:main"
+decidestack-mcp = "decidestack.mcp_server:main"
+decision-stack-debugger = "decidestack.cli:main"
+decision-stack-debugger-mcp = "decidestack.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-decision_stack_debugger = ["py.typed"]
+decidestack = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

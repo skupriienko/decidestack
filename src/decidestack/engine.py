@@ -1,4 +1,4 @@
-"""Core decision-stack-debugger engine, JSONL journal, and OSS license verifier."""
+"""Core decidestack engine, JSONL journal, and OSS license verifier."""
 from __future__ import annotations
 
 import json
