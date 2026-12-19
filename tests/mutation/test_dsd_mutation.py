@@ -1,4 +1,5 @@
 """Mutation-killing boundary tests for decidestack."""
+
 from __future__ import annotations
 
 from decidestack import (

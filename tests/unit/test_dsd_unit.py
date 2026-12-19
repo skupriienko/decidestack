@@ -1,4 +1,5 @@
 """Unit tests for decidestack."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -16,11 +17,28 @@ from decidestack import (
 
 def test_unwind_decision_trace_pinpoints_root_cause() -> None:
     frames = [
-        {"frame_id": "f1", "decision": "Adopt Redis", "assumptions": ["Redis p99 < 2ms"], "depends_on": []},
-        {"frame_id": "f2", "decision": "Drop DB replica", "assumptions": ["Cache 90%"], "depends_on": ["f1"]},
-        {"frame_id": "f3", "decision": "Keep CDN", "assumptions": ["CDN healthy"], "depends_on": []},
+        {
+            "frame_id": "f1",
+            "decision": "Adopt Redis",
+            "assumptions": ["Redis p99 < 2ms"],
+            "depends_on": [],
+        },
+        {
+            "frame_id": "f2",
+            "decision": "Drop DB replica",
+            "assumptions": ["Cache 90%"],
+            "depends_on": ["f1"],
+        },
+        {
+            "frame_id": "f3",
+            "decision": "Keep CDN",
+            "assumptions": ["CDN healthy"],
+            "depends_on": [],
+        },
     ]
-    res = unwind_decision_trace(frames, invalidated_assumptions=["Redis p99 < 2ms"], backend="python")
+    res = unwind_decision_trace(
+        frames, invalidated_assumptions=["Redis p99 < 2ms"], backend="python"
+    )
     assert res["status"] == "unwound"
     assert res["unwound_count"] == 2
     assert res["unwound_frames"] == ["f2", "f1"]
@@ -66,7 +84,12 @@ def test_scan_kahneman_biases_detects_all_four() -> None:
     res = scan_kahneman_biases(text, backend="python")
     assert res["bias_count"] == 4
     assert res["risk_level"] == "critical"
-    assert set(res["detected_biases"]) == {"anchoring", "confirmation_bias", "planning_fallacy", "sunk_cost"}
+    assert set(res["detected_biases"]) == {
+        "anchoring",
+        "confirmation_bias",
+        "planning_fallacy",
+        "sunk_cost",
+    }
 
 
 def test_reframe_solomon_distance_and_journal(tmp_path: Path) -> None:
@@ -93,7 +116,13 @@ def test_audit_and_license() -> None:
         "claim": "Switch to event-sourced ledger",
         "rationale": "Clean architecture with explicit rollback.",
         "statement": "I want to switch to an event-sourced ledger.",
-        "frames": [{"frame_id": "f1", "decision": "Use append log", "assumptions": ["Disk IOPS sufficient"]}],
+        "frames": [
+            {
+                "frame_id": "f1",
+                "decision": "Use append log",
+                "assumptions": ["Disk IOPS sufficient"],
+            }
+        ],
         "falsifiers": [
             {"condition": "Replay time > 10m", "mitigation": "Add hourly snapshots"},
             {"condition": "Storage growth > 2TB/mo", "mitigation": "Enable zstd compaction"},

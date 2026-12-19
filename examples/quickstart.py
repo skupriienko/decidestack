@@ -1,4 +1,5 @@
 """Runnable quickstart for decidestack: unwind decision stacks and scan for biases."""
+
 from __future__ import annotations
 
 import json

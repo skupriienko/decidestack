@@ -1,4 +1,5 @@
 """Property-based tests (Hypothesis) for invariants and Rust/Python parity."""
+
 from __future__ import annotations
 
 from hypothesis import given, settings
@@ -67,7 +68,11 @@ def test_popper_gate_invariants_and_parity(valid_n: int, invalid_n: int) -> None
         assert rs_res == py_res
 
 
-@given(text=st.text(alphabet=st.characters(min_codepoint=32, max_codepoint=126), min_size=0, max_size=120))
+@given(
+    text=st.text(
+        alphabet=st.characters(min_codepoint=32, max_codepoint=126), min_size=0, max_size=120
+    )
+)
 @settings(max_examples=30)
 def test_bias_and_solomon_parity(text: str) -> None:
     py_bias = scan_kahneman_biases(text, backend="python")

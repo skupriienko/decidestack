@@ -1,4 +1,5 @@
 """Pure-Python fallback algorithms with exact parity to decision-stack-worker."""
+
 from __future__ import annotations
 
 import json
@@ -72,7 +73,11 @@ def unwind_decision_trace(
             if norm:
                 invalidated_set.add(norm)
 
-    failed_lower = failed_outcome.strip().lower() if isinstance(failed_outcome, str) and failed_outcome.strip() else None
+    failed_lower = (
+        failed_outcome.strip().lower()
+        if isinstance(failed_outcome, str) and failed_outcome.strip()
+        else None
+    )
 
     parsed_frames: list[dict[str, Any]] = []
     for idx, raw in enumerate(frames):
@@ -106,8 +111,10 @@ def unwind_decision_trace(
     unwound_flags = [False] * len(parsed_frames)
     for i, f in enumerate(parsed_frames):
         hit = f["outcome"] == "failed"
-        if not hit and failed_lower is not None and (
-            f["frame_id"].lower() == failed_lower or f["decision"].lower() == failed_lower
+        if (
+            not hit
+            and failed_lower is not None
+            and (f["frame_id"].lower() == failed_lower or f["decision"].lower() == failed_lower)
         ):
             hit = True
         if not hit:
@@ -135,7 +142,11 @@ def unwind_decision_trace(
         if not changed:
             break
 
-    unwound_frames = [parsed_frames[i]["frame_id"] for i in range(len(parsed_frames) - 1, -1, -1) if unwound_flags[i]]
+    unwound_frames = [
+        parsed_frames[i]["frame_id"]
+        for i in range(len(parsed_frames) - 1, -1, -1)
+        if unwound_flags[i]
+    ]
     surviving_frames = [f["frame_id"] for i, f in enumerate(parsed_frames) if not unwound_flags[i]]
 
     root_idx: int | None = None
@@ -202,7 +213,9 @@ def verify_popper_falsifiers(
 
     for idx, item in enumerate(falsifiers):
         if not isinstance(item, Mapping):
-            invalid_reasons.append(f"falsifier[{idx}]: must be an object with 'condition' and 'mitigation'")
+            invalid_reasons.append(
+                f"falsifier[{idx}]: must be an object with 'condition' and 'mitigation'"
+            )
             continue
         cond = str(item.get("condition", "")).strip()
         mit = str(item.get("mitigation", "")).strip()
@@ -289,7 +302,9 @@ def scan_kahneman_biases(
         "planning_fallacy": planning_cues,
         "sunk_cost": sunk_cues,
     }
-    detected = [k for k in ("anchoring", "confirmation_bias", "planning_fallacy", "sunk_cost") if signals[k]]
+    detected = [
+        k for k in ("anchoring", "confirmation_bias", "planning_fallacy", "sunk_cost") if signals[k]
+    ]
     bias_count = len(detected)
     risk_score = _round4(bias_count / 4.0)
     if bias_count == 0:
@@ -387,7 +402,9 @@ def reframe_solomon_distance(
         "outcome_horizon": horizon,
         "reframed_statement": reframed,
     }
-    jsonl_line = json.dumps(journal_entry, separators=(",", ":"), sort_keys=True, ensure_ascii=False)
+    jsonl_line = json.dumps(
+        journal_entry, separators=(",", ":"), sort_keys=True, ensure_ascii=False
+    )
 
     return {
         "decision_id": did,

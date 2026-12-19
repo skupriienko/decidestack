@@ -1,4 +1,5 @@
 """Rust-first dispatch layer with exact pure-Python fallback parity."""
+
 from __future__ import annotations
 
 import time
@@ -127,8 +128,18 @@ def reframe_solomon_distance_raw(
 def benchmark_backends(iterations: int = 200) -> dict[str, Any]:
     iters = max(1, min(int(iterations), 5000))
     frames = [
-        {"frame_id": "f1", "decision": "Adopt cache", "assumptions": ["Redis < 2ms"], "depends_on": []},
-        {"frame_id": "f2", "decision": "Drop replica", "assumptions": ["Cache 90%"], "depends_on": ["f1"]},
+        {
+            "frame_id": "f1",
+            "decision": "Adopt cache",
+            "assumptions": ["Redis < 2ms"],
+            "depends_on": [],
+        },
+        {
+            "frame_id": "f2",
+            "decision": "Drop replica",
+            "assumptions": ["Cache 90%"],
+            "depends_on": ["f1"],
+        },
     ]
     falsifiers = [
         {"condition": "Latency > 50ms", "mitigation": "Rollback to DB replica"},
@@ -141,7 +152,9 @@ def benchmark_backends(iterations: int = 200) -> dict[str, Any]:
     t0 = time.perf_counter()
     for _ in range(iters):
         fallback.unwind_decision_trace(frames, invalidated_assumptions=["Redis < 2ms"])
-        fallback.verify_popper_falsifiers(decision_id="d1", claim="Ship cache", falsifiers=falsifiers)
+        fallback.verify_popper_falsifiers(
+            decision_id="d1", claim="Ship cache", falsifiers=falsifiers
+        )
         fallback.scan_kahneman_biases(text)
         fallback.reframe_solomon_distance(stmt, actor_name="Alice")
     py_us = ((time.perf_counter() - t0) / iters) * 1_000_000.0
@@ -152,8 +165,12 @@ def benchmark_backends(iterations: int = 200) -> dict[str, Any]:
         r_iters = min(iters, 100)
         t1 = time.perf_counter()
         for _ in range(r_iters):
-            unwind_decision_trace_raw(frames, invalidated_assumptions=["Redis < 2ms"], backend="rust")
-            verify_popper_falsifiers_raw(decision_id="d1", claim="Ship cache", falsifiers=falsifiers, backend="rust")
+            unwind_decision_trace_raw(
+                frames, invalidated_assumptions=["Redis < 2ms"], backend="rust"
+            )
+            verify_popper_falsifiers_raw(
+                decision_id="d1", claim="Ship cache", falsifiers=falsifiers, backend="rust"
+            )
             scan_kahneman_biases_raw(text, backend="rust")
             reframe_solomon_distance_raw(stmt, actor_name="Alice", backend="rust")
         rust_us = ((time.perf_counter() - t1) / r_iters) * 1_000_000.0

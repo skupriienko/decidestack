@@ -1,4 +1,5 @@
 """Integration tests for CLI (9 commands), MCP server (8 tools), and Rust worker."""
+
 from __future__ import annotations
 
 import json
@@ -85,7 +86,10 @@ def test_mcp_initialize_and_eight_tools(tmp_path: Path) -> None:
 
     jpath = tmp_path / "mcp_journal.jsonl"
     calls = [
-        ("dsd_unwind_trace", {"frames": [{"frame_id": "f1", "decision": "A", "assumptions": ["x"]}]}),
+        (
+            "dsd_unwind_trace",
+            {"frames": [{"frame_id": "f1", "decision": "A", "assumptions": ["x"]}]},
+        ),
         ("dsd_verify_falsifiers", {"claim": "Ship", "falsifiers": []}),
         ("dsd_scan_biases", {"text": "No bias here."}),
         ("dsd_reframe_solomon", {"statement": "I will test this.", "journal_path": str(jpath)}),

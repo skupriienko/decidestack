@@ -1,4 +1,5 @@
 """Zero-dependency decision stack debugger with Pure Safe Rust core."""
+
 from __future__ import annotations
 
 from .engine import (

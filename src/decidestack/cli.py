@@ -1,4 +1,5 @@
 """Command-line interface for decidestack (9 subcommands)."""
+
 from __future__ import annotations
 
 import argparse
@@ -41,7 +42,9 @@ def main(argv: list[str] | None = None) -> int:
     p_unwind.add_argument("input_json", type=Path)
     p_unwind.add_argument("--json", action="store_true")
 
-    p_fals = sub.add_parser("falsifiers", help="Verify Popperian falsifiers and pre-mortem mitigations")
+    p_fals = sub.add_parser(
+        "falsifiers", help="Verify Popperian falsifiers and pre-mortem mitigations"
+    )
     p_fals.add_argument("input_json", type=Path)
     p_fals.add_argument("--min-falsifiers", type=int, default=3)
     p_fals.add_argument("--json", action="store_true")
