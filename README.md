@@ -4,7 +4,7 @@
 
 > Stop making high-stakes architecture bets on unchallenged assumptions — unwind decision stacks, enforce Popperian falsifiers, and scan for cognitive biases.
 
-## Why It Exists
+## The Problem: Unchallenged Assumptions in Architecture Bets
 
 High-stakes architectural and product decisions rarely fail because of syntax errors — they fail because a downstream choice quietly depends on an invalidated root assumption, nobody wrote down what would falsify the plan, or sunk-cost framing distorted the trade-off. `decidestack` treats reasoning chains like stack traces: unwinding dependencies, gating on concrete falsifiers, and scanning rationale for bias.
 
@@ -17,7 +17,7 @@ pip install "git+https://github.com/skupriienko/decidestack.git"
 cargo build --release --manifest-path rust/Cargo.toml
 ```
 
-## CLI Quickstart
+## Quickstart
 
 Available subcommands: `audit`, `benchmark`, `biases`, `falsifiers`, `journal-read`, `mcp`, `reframe`, `unwind`, `verify-license`
 
@@ -61,6 +61,18 @@ Available MCP tools: `dsd_unwind_trace`, `dsd_verify_falsifiers`, `dsd_scan_bias
 - **Kahneman Bias Scanner**: Detects sunk-cost, anchoring, planning-fallacy, and confirmation-bias signals (`scan_kahneman_biases`).
 - **Solomon's-Paradox Reframer & JSONL Journal**: Applies 3rd-person psychological distance (`reframe_solomon_distance`) and logs auditable decision bundles (`read_decision_journal`, `audit_decision_bundle`).
 - **Pure Safe Rust Core (`decision_stack_core`)**: `#![forbid(unsafe_code)]` Rust worker (`decision-stack-worker`) with exact pure-Python fallback parity.
+
+## Competitive Comparison Matrix
+
+
+| Capability | Ad-Hoc Scripts / Prompts | General Agent Frameworks | `decidestack` |
+| :--- | :--- | :--- | :--- |
+| Deterministic Offline Execution | Inconsistent | Often non-deterministic | Yes (local-first, repeatable) |
+| Runtime Dependencies | Varies | Heavy SDK / LLM stacks | Zero external runtime deps |
+| CI/CD Exit-Code Gate | Manual | Custom glue required | Built-in CLI + JSON output |
+| Stdio MCP Integration | None | Adapter required | Native stdio JSON-RPC |
+| Auditability & Spec Traceability | Low | Opaque | Explicit rules & FMEA docs |
+
 
 ## When NOT to Use
 
