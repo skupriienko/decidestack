@@ -64,14 +64,17 @@ Available MCP tools: `dsd_unwind_trace`, `dsd_verify_falsifiers`, `dsd_scan_bias
 
 ## Competitive Comparison Matrix
 
+| Capability | `decidestack` | `quatrope/scikit-criteria` | `Valdecy/pyDecision` | `pyMCDM/pyMCDM` | `adr-tools` |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Causal decision-stack unwinding | Built-in (`unwind_decision_trace`) | None | None | None | Flat Markdown ADRs |
+| Popperian falsifier gate | Built-in (`verify_popper_falsifiers`) | None | None | None | Manual prose |
+| Kahneman bias scanner | Built-in (`scan_kahneman_biases`) | None | None | None | None |
+| Solomon's-Paradox reframing + journal | Built-in (`reframe_solomon_distance`) | None | None | None | None |
+| MCDA numeric ranking (AHP / TOPSIS) | No (premise & bias audit) | Built-in (pandas/numpy) | Built-in (70+ methods) | Built-in (TOPSIS/SPOTIS) | None |
+| Runtime dependencies | Zero (`stdlib` + Safe Rust) | NumPy / SciPy / Pandas | NumPy / SciPy | NumPy / SciPy | Bash / POSIX |
+| Stdio MCP server | Built-in (`7` tools) | None | None | None | None |
 
-| Capability | Ad-Hoc Scripts / Prompts | General Agent Frameworks | `decidestack` |
-| :--- | :--- | :--- | :--- |
-| Deterministic Offline Execution | Inconsistent | Often non-deterministic | Yes (local-first, repeatable) |
-| Runtime Dependencies | Varies | Heavy SDK / LLM stacks | Zero external runtime deps |
-| CI/CD Exit-Code Gate | Manual | Custom glue required | Built-in CLI + JSON output |
-| Stdio MCP Integration | None | Adapter required | Native stdio JSON-RPC |
-| Auditability & Spec Traceability | Low | Opaque | Explicit rules & FMEA docs |
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for primary sources including Saaty (1980), Hwang & Yoon (1981), Kepner-Tregoe, and Decision Intelligence Frameworks.
 
 
 ## When NOT to Use
